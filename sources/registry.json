@@ -1,0 +1,174 @@
+{
+  "schema_version": "0.1-draft",
+  "documentation_reviewed_on": "2026-12-26",
+  "notes": "Inventory only. Not a tested adapter manifest or permission to redistribute materials. Live availability/coverage and actual source conditions must be checked before use.",
+  "sources": [
+    {
+      "id": "de.gii",
+      "name": "Gesetze im Internet",
+      "role": "official-provider-consolidated-non-authentic",
+      "jurisdiction": "DE-federal",
+      "url": "https://www.gesetze-im-internet.de/",
+      "documentation": "https://www.gesetze-im-internet.de/hinweise.html",
+      "catalog": "https://www.gesetze-im-internet.de/gii-toc.xml",
+      "formats": [
+        "XML (ZIP per act)",
+        "HTML",
+        "PDF",
+        "EPUB"
+      ],
+      "scope": "Consolidated federal laws and regulations; not the authoritative promulgation or complete amendment history.",
+      "reuse": "Official statutory texts: check §5 UrhG; do not copy translations or other material without specific permission. Provider explicitly offers XML for machine processing.",
+      "retrieval": "Catalog first; selected full act and exact anchors; compare official publication as required.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.bgbl",
+      "name": "Bundesgesetzblatt / Verkündungsplattform",
+      "role": "authentic-publication",
+      "jurisdiction": "DE-federal",
+      "url": "https://recht.bund.de/",
+      "formats": [
+        "PDF"
+      ],
+      "scope": "Authentic electronic publication from 2023; pre-2023 paper publication and digital archive require separate provenance.",
+      "reuse": "Official texts subject to applicable rules; preserve authentic document and publication metadata.",
+      "retrieval": "Fetch specific promulgation or amendment by publication identifier; link effective-date and transition provisions.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.neuris",
+      "name": "Rechtsinformationen des Bundes (NeuRIS)",
+      "role": "official-provider-development",
+      "jurisdiction": "DE-federal",
+      "url": "https://testphase.rechtsinformationen.bund.de/",
+      "documentation": "https://digitalservice.bund.de/projekte/neues-rechtsinformationsportal",
+      "api_docs": "https://docs.rechtsinformationen.bund.de/",
+      "code": "https://github.com/digitalservicebund/ris-search",
+      "formats": [
+        "Structured API (verify current contract)"
+      ],
+      "scope": "Federal norms and decisions; service in development, incomplete/unstable coverage possible; published plan targets 2028.",
+      "reuse": "Open-data objective; validate actual dataset terms and rights before redistribution.",
+      "retrieval": "Evaluate version-aware API first; fallback to official sources when coverage/access insufficient.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.bmf.handbooks",
+      "name": "BMF Amtliche Handbücher",
+      "role": "official-administrative-guidance-and-compilation",
+      "jurisdiction": "DE-federal",
+      "url": "https://www.bundesfinanzministerium.de/Web/DE/Service/Publikationen/AMTHB/amthb.htm",
+      "scope": "Tax-period-specific laws, ordinances, directions and guidance. Individual document type and legal effect must be identified.",
+      "formats": [
+        "HTML",
+        "PDF where offered"
+      ],
+      "reuse": "BMF expressly notes source attribution and restrictions on alteration. Retain originals; cite only and review any redistribution/transform separately.",
+      "retrieval": "Select correct tax period and section; retrieve referenced original law/BMF letter when needed.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.bmf.letters",
+      "name": "BMF-Schreiben",
+      "role": "official-administrative-guidance",
+      "jurisdiction": "DE-federal",
+      "url": "https://www.bundesfinanzministerium.de/Web/DE/Service/Publikationen/BMF_Schreiben/bmf_schreiben.html",
+      "formats": [
+        "HTML",
+        "PDF"
+      ],
+      "scope": "Published federal finance ministry letters; not a substitute for statute or court decisions.",
+      "reuse": "Review exact document terms; preserve source and exact official text.",
+      "retrieval": "Fetch by document date, title, references, applicable period; check for superseding guidance.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.bfh",
+      "name": "Bundesfinanzhof Entscheidungen online",
+      "role": "official-case-law",
+      "jurisdiction": "DE-federal-tax-court",
+      "url": "https://www.bundesfinanzhof.de/de/entscheidungen/entscheidungen-online/",
+      "formats": [
+        "HTML",
+        "source PDF if provided"
+      ],
+      "scope": "Published decisions; online search principally since 2010. Publication does not establish completeness or present authority.",
+      "reuse": "Official decisions under applicable rights; avoid personal data and review privacy before republication.",
+      "retrieval": "Exact file number/ECLI or cited norms; verify court, decision date and relevant reasoning.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.rii",
+      "name": "Rechtsprechung im Internet",
+      "role": "official-court-decisions-aggregator",
+      "jurisdiction": "DE-federal",
+      "url": "https://www.rechtsprechung-im-internet.de/",
+      "scope": "Published federal court decisions; coverage and source-specific metadata need validation.",
+      "reuse": "Review original public decisions, attribution and privacy.",
+      "retrieval": "Lookup on demand, resolve to source decision and precise passage.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "eu.eurlex",
+      "name": "EUR-Lex",
+      "role": "authentic-journal-and-consolidated-information",
+      "jurisdiction": "EU",
+      "url": "https://eur-lex.europa.eu/",
+      "documentation": "https://eur-lex.europa.eu/content/welcome/about.html?locale=en",
+      "eli": "https://eur-lex.europa.eu/content/help/eurlex-content/eli.html?locale=en",
+      "scope": "EU official journal, law, case-law, CELEX/ELI and document relationships. Consolidated texts are informational, distinguish authentic publication.",
+      "reuse": "Review EU reuse terms per dataset and type of content.",
+      "retrieval": "Resolve identifiers, language, relevant version, publication and applicability.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.elster",
+      "name": "ELSTER",
+      "role": "official-form-and-procedure",
+      "jurisdiction": "DE-tax-administration",
+      "url": "https://www.elster.de/eportal/formulare-leistungen/alleformulare",
+      "documentation": "https://www.elster.de/elsterweb/infoseite/entwickler",
+      "scope": "Official forms/instructions and developer information. Form year/version distinct from statutory version. ERiC is a separate submission integration, out of scope.",
+      "reuse": "Link official form/instruction; check terms before republishing.",
+      "retrieval": "Read-only fetch public documentation; never log in or submit in initial toolkit.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.oldp",
+      "name": "Open Legal Data",
+      "role": "non-government-discovery-and-open-data",
+      "jurisdiction": "DE",
+      "url": "https://de.openlegaldata.io/",
+      "documentation": "https://de.openlegaldata.io/pages/api/",
+      "mcp": "https://de.openlegaldata.io/mcp",
+      "graph_dataset": "https://huggingface.co/datasets/openlegaldata/legal-citation-graph-germany",
+      "scope": "Community aggregation and citation graph; useful discovery, not proof of completeness or authenticity.",
+      "reuse": "Database ODbL; assess attribution/share-alike and separate rights/privacy before public derived data.",
+      "retrieval": "Optional search/citation adapter; follow official source for substance; respect API limits and use published snapshots for authorized bulk use.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    },
+    {
+      "id": "de.dip",
+      "name": "Bundestag DIP",
+      "role": "official-legislative-history",
+      "jurisdiction": "DE-federal",
+      "url": "https://dip.bundestag.de/",
+      "scope": "Legislative materials and proceedings, not enacted law. Verify API contract before use.",
+      "reuse": "Check specific document rights/terms; attribute issuer.",
+      "retrieval": "Optional targeted lookup for legislative intent and bill status; never treat a proposal as enacted law.",
+      "adapter_status": "proposed",
+      "redistribution_status": "review-required"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Local data and reproducible caches
+/.cache/
+/.data/
+/private/
+/local/
+/build/
+/dist/
+/reports/local/
+/.env
+/.env.*
+!/.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.key
+*.p12
+*.pfx
+*.pem
+*.crt
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+# Do not rely on ignore rules as a privacy control; review files before commits.
