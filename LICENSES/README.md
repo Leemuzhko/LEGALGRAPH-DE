@@ -1,6 +1,17 @@
 # Rights and licensing register
 
-This public repository is currently a design scaffold. The maintainer has not yet selected a project-wide license; do not interpret public visibility as a license to reuse original project contributions. Nothing in this file grants rights in third-party material. Select code and documentation licenses separately when the maintainer explicitly decides (for example, MIT or Apache-2.0 for original code; a suitable documentation license), subject to rights actually held.
+The maintainer selected these licenses for original project contributions on 2026-12-27:
+
+| Original project material | License |
+|---|---|
+| Code: `tools/*.py`, `tests/*.py`, `schemas/*.json`, and code examples in the documentation | [Apache-2.0](../LICENSE) |
+| Everything else: documentation, skills, workflows, glossary, original translations and explanations, and the project's own selection and descriptions in `sources/registry.json` | [CC BY 4.0](CC-BY-4.0.txt) |
+
+Attribute CC BY material to "LEGALGRAPH-DE contributors" with a link to the repository and the license, and indicate changes. The license texts themselves are not covered by this grant.
+
+The grant covers only rights that the contributors hold. It does not cover third-party material, official legal texts, linked sources or data that the tools download. Mark any exception next to the file concerned. Unless stated otherwise, contributions are accepted under the license of the material they change.
+
+## Third-party and source material
 
 | Material | Initial policy |
 |---|---|

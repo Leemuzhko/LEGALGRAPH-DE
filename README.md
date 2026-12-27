@@ -45,4 +45,4 @@ German federal tax and administrative information for independent business resea
 
 Always inspect the cited German source and applicable period. Unknown facts, unresolved source conflicts, or unavailable historical versions must be reported, not guessed. Users remain responsible for their decisions. This project makes no guarantee of completeness, accuracy or legal validity of generated answers. Personal documents and real tax data do not belong in the repository.
 
-This repository is public; no project-wide license grant is yet selected. Source materials retain their own legal status and terms. See [licensing notes](LICENSES/README.md).
+Original code is licensed under [Apache-2.0](LICENSE), and original documentation under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Source materials retain their own legal status and terms. See [licensing notes](LICENSES/README.md).
