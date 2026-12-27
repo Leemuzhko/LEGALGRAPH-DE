@@ -360,6 +360,12 @@ def get(root, law, section, day=None, fetcher=fetch):
     else:
         saved = stored(root, law, section)
         if saved is None:
+            if law in GII_SLUGS:
+                problems.append(
+                    "Next: let a web-fetch agent save the archive and use import-gii. "
+                    "On HTTP 503 wait some minutes and try once more. If only HTML pages "
+                    "open, pending amendments are not shown there: search the "
+                    "Bundesgesetzblatt for them and say that the version is unverified")
             raise Unavailable("; ".join(problems))
         record, status = saved
         notices = status["notices"]
@@ -508,10 +514,10 @@ def main(argv=None):
     command.add_argument("--save", help="text file with the translation")
     commands.add_parser("refresh", help="check all stored provisions again")
     command = commands.add_parser(
-        "import-gii", help="store a section from a GII archive you downloaded")
+        "import-gii", help="store sections from a GII archive you downloaded")
     command.add_argument("law")
     command.add_argument("archive")
-    command.add_argument("section")
+    command.add_argument("sections", nargs="+", metavar="section")
     args = parser.parse_args(argv)
     try:
         if args.command == "get":
@@ -528,12 +534,18 @@ def main(argv=None):
                                  args.language, text)
         else:
             blob = Path(args.archive).read_bytes()
-            record, notices = from_gii(args.law, _section(args.section), blob)
+            found = [(section, *from_gii(args.law, _section(section), blob))
+                     for section in args.sections]
             _cache(args.root, "de.gii", blob)
-            record = _store(args.root, args.law, args.section, record, notices,
-                            _now())
-            result = {"warnings": warnings_for(record, notices, date.today()),
-                      "notices": notices, "provision": record}
+            # The archive is as old as the file, not as this command.
+            saved_at = datetime.fromtimestamp(
+                Path(args.archive).stat().st_mtime, timezone.utc)
+            stamp = saved_at.isoformat().replace("+00:00", "Z")
+            records = [_store(args.root, args.law, section, record, notices, stamp)
+                       for section, record, notices in found]
+            notices = found[0][2]
+            result = {"warnings": warnings_for(records[0], notices, date.today()),
+                      "notices": notices, "provisions": records}
     except Unavailable as error:
         print(json.dumps({"status": "unavailable", "detail": str(error)},
                          ensure_ascii=False))

@@ -15,7 +15,7 @@ Run from the repository root with Python 3.11+. No packages are needed.
 | `python3 -m tools.graph search "Kleinunternehmer"` | Searches stored texts and translations, also by part of a word |
 | `python3 -m tools.graph link-case STRE201310305 UStG 19` | Links a decision you read to a stored provision |
 | `python3 -m tools.graph rebuild --check` | Checks that the graph and `law/INDEX.md` match the stored provisions |
-| `python3 -m tools.law import-gii EStG ARCHIVE 4` | Saves a section from a GII archive you downloaded |
+| `python3 -m tools.law import-gii EStG ARCHIVE 4 11` | Saves sections from a GII archive you downloaded |
 
 `get` asks [NeuRIS](https://docs.rechtsinformationen.bund.de/) first, then Gesetze im Internet. NeuRIS is a trial service. On 2026-12-27 it held UStG, UStDV and EStDV, but not EStG, AO, GewStG or HGB, and no BMF letters. Both sources offer only the current text, so an earlier date gives a warning instead of a historical version. On that day the text of all 88 UStG sections was the same in both sources, apart from whitespace.
 

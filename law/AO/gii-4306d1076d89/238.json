@@ -1,0 +1,16 @@
+{
+  "law": "AO",
+  "section": "238",
+  "source_id": "de.gii",
+  "version": "gii-4306d1076d89",
+  "version_date": null,
+  "external_id": "BJNR006130976BJNE033206123",
+  "source_url": "https://www.gesetze-im-internet.de/ao_1977/__238.html",
+  "source_sha256": "b4006a8264c49c81ae242a693d8cbc0b326066620bd24e3ca3c5f083ca6eb26d",
+  "heading": "Höhe und Berechnung der Zinsen",
+  "text_de": "(1) Die Zinsen betragen für jeden Monat einhalb Prozent. Sie sind von dem Tag an, an dem der Zinslauf beginnt, nur für volle Monate zu zahlen; angefangene Monate bleiben außer Ansatz. Erlischt der zu verzinsende Anspruch durch Aufrechnung, gilt der Tag, an dem die Schuld des Aufrechnenden fällig wird, als Tag der Zahlung.\n(1a) In den Fällen des § 233a betragen die Zinsen abweichend von Absatz 1 Satz 1 ab dem 1. Januar 2019 0,15 Prozent für jeden Monat, das heißt 1,8 Prozent für jedes Jahr.\n(1b) Sind für einen Zinslauf unterschiedliche Zinssätze maßgeblich, ist der Zinslauf in Teilverzinsungszeiträume aufzuteilen. Die Zinsen für die Teilverzinsungszeiträume sind jeweils tageweise zu berechnen. Hierbei wird jeder Kalendermonat unabhängig von der tatsächlichen Anzahl der Kalendertage mit 30 Zinstagen und jedes Kalenderjahr mit 360 Tagen gerechnet.\n(1c) Die Angemessenheit des Zinssatzes nach Absatz 1a ist unter Berücksichtigung der Entwicklung des Basiszinssatzes nach § 247 des Bürgerlichen Gesetzbuchs wenigstens alle zwei Jahre zu evaluieren. Die erste Evaluierung erfolgt spätestens zum 1. Januar 2024.\n(2) Für die Berechnung der Zinsen wird der zu verzinsende Betrag jeder Steuerart auf den nächsten durch 50 Euro teilbaren Betrag abgerundet.",
+  "footnotes": "(+++ § 238 Abs. 2: Zur Geltung vgl. Art. 97 § 15 Abs. 10 EGAO +++)\n(+++ § 238 Abs. 1a bis 1c: Zur Anwendung vgl. Art. 97 § 15 Abs. 14 EGAO +++)\n(+++ § 238: Zur Anwendung vgl. § 28 ErbStG 1974 +++)",
+  "unhandled_tags": [],
+  "text_sha256": "7e8af00e2f39b57c743270853414f32cbc617dbabb2bcc3a1a1ba29a267e4eaf",
+  "retrieved_at": "2026-12-27T16:58:23.825235Z"
+}

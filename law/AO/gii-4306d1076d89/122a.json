@@ -1,0 +1,16 @@
+{
+  "law": "AO",
+  "section": "122a",
+  "source_id": "de.gii",
+  "version": "gii-4306d1076d89",
+  "version_date": null,
+  "external_id": "BJNR006130976BJNE061400123",
+  "source_url": "https://www.gesetze-im-internet.de/ao_1977/__122a.html",
+  "source_sha256": "b4006a8264c49c81ae242a693d8cbc0b326066620bd24e3ca3c5f083ca6eb26d",
+  "heading": "Bekanntgabe von Verwaltungsakten durch Bereitstellung zum Datenabruf",
+  "text_de": "(1) Verwaltungsakte können dem Beteiligten oder der von ihm bevollmächtigten Person bekannt gegeben werden, indem sie nach § 87a Absatz 8 zum Datenabruf bereitgestellt werden. Mittels Bereitstellung soll insbesondere bekannt gegeben werden, wenn ein Steuerbescheid, Steuermessbescheid oder Feststellungsbescheid auf einer nach § 87a Absatz 6 elektronisch übermittelten Steuererklärung oder Feststellungserklärung beruht und sie\n1. vom Beteiligten selbst über ein von der Finanzverwaltung bereitgestelltes Nutzerkonto übermittelt wurde oder\n2. durch eine Person im Sinne des § 80 Absatz 2 übermittelt wurde, der gegenüber der Bescheid nach § 122 Absatz 1 Satz 4 bekanntzugeben ist.\nDie abrufberechtigte Person ist am Tag der Bereitstellung elektronisch über die Abrufmöglichkeit und ihre Rechtswirkungen zu benachrichtigen.\n(2) Absatz 1 ist nicht anzuwenden, wenn der Beteiligte eine einmalige oder dauerhafte postalische Bekanntgabe nach § 122 Absatz 2 beantragt hat. Der Antrag wirkt, ebenso wie dessen Widerruf, nur für die Zukunft; sie werden der Finanzbehörde gegenüber erst wirksam, wenn sie ihr zugehen.\n(3) Für den Datenabruf hat sich die abrufberechtigte Person nach Maßgabe des § 87a Absatz 8 zu authentisieren.\n(4) Ein zum Abruf bereitgestellter Verwaltungsakt gilt am vierten Tag nach der Bereitstellung zum Abruf als bekannt gegeben. Im Zweifel hat die Behörde den Zeitpunkt der Bereitstellung zum Abruf nachzuweisen.\n(5) Die Absätze 1 bis 4 sind auch dann anzuwenden, wenn die Finanzbehörde den Verwaltungsakt im Postfach des Nutzerkontos nach dem Onlinezugangsgesetz zum Abruf bereitstellen will.",
+  "footnotes": "(+++ § 122a: Zur Anwendung vgl. Art. 97 §§ 1 u. 28 EGAO +++)\n(+++ § 122a Abs. 3 u. 4: Zur Anwendung vgl. § 50c Abs. 5 EStG +++)",
+  "unhandled_tags": [],
+  "text_sha256": "19e3d51b0b1f7ccdf772b1c94c0ba90424426eba11a2870c056358619aabd5e8",
+  "retrieved_at": "2026-12-27T16:58:23.825235Z"
+}
