@@ -1,0 +1,62 @@
+# Looks for new versions of the stored provisions and proposes them for review.
+name: Refresh laws
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/refresh.yml]
+concurrency: refresh
+jobs:
+  probe:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -B -m tools.law refresh
+      - name: Gesetze im Internet is reachable
+        continue-on-error: true
+        run: python -B -m tools.law --root "$RUNNER_TEMP/probe" get AO 355
+  refresh:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: auto/refresh-laws
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -B -m tools.law refresh | tee "$RUNNER_TEMP/report.json"
+        shell: bash
+      - name: Propose changes
+        run: |
+          git add law graph
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Refresh stored provisions"
+          git push --force origin "$BRANCH"
+          { echo "Automatic check of the stored provisions. Review the changed text and stale translations before merging."
+            echo; echo '```json'; cat "$RUNNER_TEMP/report.json"; echo '```'; } > "$RUNNER_TEMP/body.md"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "Refresh stored provisions" --body-file "$RUNNER_TEMP/body.md" ||
+            gh issue create --title "New versions of stored provisions on branch $BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: Fail if a source could not be checked
+        run: python -c 'import json,sys; sys.exit(bool(json.load(open(sys.argv[1]))["failed"]))' "$RUNNER_TEMP/report.json"

@@ -5,6 +5,7 @@ python3 -m tools.law cases "Kleinunternehmer Option" --court BFH
 python3 -m tools.law case STRE201310305 [--full]
 python3 -m tools.law translation UStG 19 ru [--save draft.md]
 python3 -m tools.law import-gii EStG estg.zip 4
+python3 -m tools.law refresh
 
 `get` asks NeuRIS first and Gesetze im Internet (GII) second. The provision is
 saved under law/, one file per version; stored versions are never overwritten.
@@ -24,6 +25,7 @@ from urllib.parse import quote, urlencode
 import xml.etree.ElementTree as ET
 
 from tools.gii_sync import fetch
+from tools import graph
 from tools.gii_ustg import ARCHIVE_ERRORS, parse
 
 NEURIS = "https://testphase.rechtsinformationen.bund.de"
@@ -44,7 +46,7 @@ class Unavailable(Exception):
 
 
 def _now():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def _sha(data):
@@ -286,19 +288,19 @@ def _store(root, law, section, record, notices, retrieved_at):
     _dump(folder / "status.json", {
         "version": record["version"], "checked_on": retrieved_at[:10],
         "notices": notices})
+    graph.update(root, record)
     return record
 
 
 def stored(root, law, section):
-    """Return (record, status) of the last checked version, or None."""
+    """Return (record, status) of the copy retrieved last, or None."""
     folder = _folder(root, law)
-    try:
-        status = json.loads((folder / "status.json").read_text("utf-8"))
-        record = json.loads((folder / status["version"] / f"{section}.json")
-                            .read_text("utf-8"))
-    except FileNotFoundError:
+    copies = [json.loads(path.read_text("utf-8"))
+              for path in folder.glob(f"*/{section}.json")]
+    if not copies:
         return None
-    return record, status
+    return (max(copies, key=lambda r: r["retrieved_at"]),
+            json.loads((folder / "status.json").read_text("utf-8")))
 
 
 def get(root, law, section, day=None, fetcher=fetch):
@@ -329,11 +331,48 @@ def get(root, law, section, day=None, fetcher=fetch):
             raise Unavailable("; ".join(problems))
         record, status = saved
         notices = status["notices"]
+        if record["version"] != status["version"]:
+            problems.append(f"A newer version of {law} is known: {status['version']}")
         check = {"status": "not checked, stored copy",
                  "checked_on": status["checked_on"], "problems": problems}
     return {"check": check, "requested_day": day.isoformat(),
             "warnings": warnings_for(record, notices, day),
             "notices": notices, "provision": record}
+
+
+def refresh(root, fetcher=fetch):
+    """Check every stored provision again. Report what is new or failed."""
+    pages = {}
+
+    def once(url, conditions, limit=None):
+        if url not in pages:
+            pages[url] = fetcher(url, conditions, limit=limit)
+        return pages[url]
+
+    changed, failed, checked = [], [], 0
+    for (law, section), old in sorted(graph.newest(graph.provisions(root)).items()):
+        path = _folder(root, law) / "status.json"
+        before = path.read_text("utf-8")
+        try:
+            result = get(root, law, section, fetcher=once)
+        except (Unavailable, KeyError, *ARCHIVE_ERRORS) as error:
+            failed.append(f"{law} § {section}: {error}")
+            continue
+        if result["check"]["status"] != "checked":
+            failed.append(f"{law} § {section}: " + "; ".join(result["check"]["problems"]))
+            continue
+        checked += 1
+        new, was = result["provision"], json.loads(before)
+        if new["text_sha256"] != old["text_sha256"]:
+            changed.append(f"{law} § {section}: new text in {new['version']}")
+        elif new["version"] != old["version"]:
+            changed.append(f"{law} § {section}: same text in {new['version']}")
+        if was["notices"] != result["notices"]:
+            changed.append(f"{law}: new notices from the source")
+        elif was["version"] == new["version"]:
+            # Do not record a check that found nothing new.
+            path.write_text(before, "utf-8")
+    return {"checked": checked, "changed": changed, "failed": failed}
 
 
 def cases(term, court=None, since=None, size=10, fetcher=fetch):
@@ -395,6 +434,7 @@ def translation(root, law, section, language, save=None):
             "method": "machine", "review_status": "draft, not reviewed",
             "notice": "Unofficial translation. Only the German text is authoritative.",
             "text": save.strip()})
+        graph.update(root)
     if not path.exists():
         return {"status": "missing", "path": str(path)}
     data = json.loads(path.read_text("utf-8"))
@@ -424,6 +464,7 @@ def main(argv=None):
     command.add_argument("section")
     command.add_argument("language")
     command.add_argument("--save", help="text file with the translation")
+    commands.add_parser("refresh", help="check all stored provisions again")
     command = commands.add_parser(
         "import-gii", help="store a section from a GII archive you downloaded")
     command.add_argument("law")
@@ -433,6 +474,8 @@ def main(argv=None):
     try:
         if args.command == "get":
             result = get(args.root, args.law, args.section, args.date)
+        elif args.command == "refresh":
+            result = refresh(args.root)
         elif args.command == "cases":
             result = cases(args.term, args.court, args.since, args.size)
         elif args.command == "case":

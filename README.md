@@ -8,7 +8,7 @@ LEGALGRAPH-DE is intended to make official German legal information easier to na
 
 ## Status
 
-Early development. An agent can look up current federal provisions and federal court decisions in official sources and save provisions and draft translations here; see [tools](tools/README.md). There is no validated legal corpus, verified version history, search service, or filing integration yet. Do not rely on this repository for an individual legal or tax decision.
+Early development. An agent can look up current federal provisions and federal court decisions in official sources and save provisions and draft translations here; see [tools](tools/README.md). The citation graph and the [overview of stored provisions](law/INDEX.md) grow with use. There is no validated legal corpus, verified version history, search service, or filing integration yet. Do not rely on this repository for an individual legal or tax decision.
 
 ## Approach
 
