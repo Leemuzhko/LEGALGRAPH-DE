@@ -38,17 +38,17 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch(url, conditions, timeout=30):
+def fetch(url, conditions, timeout=30, limit=LIMIT):
     """Return (HTTP status or None, lower-case headers, body)."""
     request = urllib.request.Request(url, headers=conditions)
     opener = urllib.request.build_opener(_NoRedirect)
     try:
         with opener.open(request, timeout=timeout) as response:
             headers = {k.lower(): v for k, v in response.headers.items()}
-            body = response.read(LIMIT + 1)
+            body = response.read(limit + 1)
             # A bounded read() does not report a body that was cut short.
             length = headers.get("content-length", "")
-            if len(body) <= LIMIT and length.isdigit() and int(length) != len(body):
+            if len(body) <= limit and length.isdigit() and int(length) != len(body):
                 return None, {}, b""
             return response.status, headers, body
     except urllib.error.HTTPError as error:

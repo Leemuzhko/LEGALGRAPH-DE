@@ -28,15 +28,24 @@ ARCHIVE_ERRORS = (ValueError, RuntimeError, ET.ParseError, zipfile.BadZipFile,
                   zlib.error, EOFError, RecursionError)
 
 
-def parse(blob, digest):
-    """Check a pinned archive and return (XML root, XML digest)."""
-    if len(blob) > LIMIT or hashlib.sha256(blob).hexdigest() != digest:
+def parse(blob, digest, work=WORK, limit=LIMIT):
+    """Check a pinned archive and return (XML root, XML digest).
+
+    With work=None any single act is accepted, with images beside the XML.
+    """
+    if len(blob) > limit or hashlib.sha256(blob).hexdigest() != digest:
         raise ValueError("archive too large or digest mismatch")
     with zipfile.ZipFile(io.BytesIO(blob)) as archive:
-        if archive.namelist() != [MEMBER]:
+        names = archive.namelist()
+        if work is None:
+            names = [name for name in names if name.endswith(".xml")]
+            if len(names) != 1:
+                raise ValueError("expected one XML member")
+            work = names[0].removesuffix(".xml")
+        elif names != [work + ".xml"]:
             raise ValueError("expected one UStG XML member")
-        info = archive.getinfo(MEMBER)
-        if info.file_size > 4 * LIMIT or info.compress_type not in (
+        info = archive.getinfo(names[0])
+        if info.file_size > 4 * limit or info.compress_type not in (
             zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED
         ):
             raise ValueError("unsupported compression or XML size")
@@ -52,7 +61,7 @@ def parse(blob, digest):
     if "\x00" in source or "<!DOCTYPE" in source or "<!ENTITY" in source:
         raise ValueError("unsafe XML declaration")
     root = ET.fromstring(source)
-    if root.tag != "dokumente" or root.get("doknr") != WORK:
+    if root.tag != "dokumente" or root.get("doknr") != work:
         raise ValueError("unexpected work")
     return root, hashlib.sha256(xml).hexdigest()
 

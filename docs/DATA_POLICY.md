@@ -10,6 +10,7 @@ This repository publishes tooling, schemas, source references, generic research 
 |---|---|
 | Project code, schemas, generic instruction documents | Git; Apache-2.0 for code and schemas, CC BY 4.0 for documentation |
 | Public source URLs, identifiers, descriptive metadata | Git after provenance/rights review |
+| Single consulted provisions of federal law (`law/`) | Git, one immutable file per version, with source and digest |
 | Exact original legal source bytes and large derived indexes | Local cache; public redistribution only after source-specific review |
 | Curated relation records and original unofficial translations | Git only if verified provenance, allowed rights and no personal data |
 | External licensed data/copyrighted commentary | Use only as authorized; do not mirror or add to public repo |

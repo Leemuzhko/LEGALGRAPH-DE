@@ -1,6 +1,22 @@
 # Tooling
 
-## Implemented (experimental, UStG only)
+## Legal lookup (experimental)
+
+Run from the repository root with Python 3.11+. No packages are needed.
+
+| Command | Result |
+|---|---|
+| `python3 -m tools.law get UStG 19 --date 2026-05-01` | German text, source, version and warnings. Saves the provision under `law/` |
+| `python3 -m tools.law cases "Kleinunternehmer" --court BFH` | Search in federal court decisions |
+| `python3 -m tools.law case STRE201310305 --full` | One decision; not saved in Git |
+| `python3 -m tools.law translation UStG 19 ru --save FILE` | Reads or saves a translation bound to the German text |
+| `python3 -m tools.law import-gii EStG ARCHIVE 4` | Saves a section from a GII archive you downloaded |
+
+`get` asks [NeuRIS](https://docs.rechtsinformationen.bund.de/) first, then Gesetze im Internet. NeuRIS is a trial service. On 2026-12-27 it held UStG, UStDV and EStDV, but not EStG, AO, GewStG or HGB, and no BMF letters. Both sources offer only the current text, so an earlier date gives a warning instead of a historical version. On that day the text of all 88 UStG sections was the same in both sources, apart from whitespace.
+
+The commands exit with 3 when no source could be reached and no stored copy exists.
+
+## UStG archive snapshots (experimental)
 
 Run from the repository root with Python 3.11+. No packages are needed.
 
@@ -14,7 +30,7 @@ Run from the repository root with Python 3.11+. No packages are needed.
 
 `tools/version_lookup.py` selects a dated anchor from coverage that was reviewed beforehand. It is not connected to the snapshots yet.
 
-The sync has been tested with synthetic archives and a local server only. A run against the live source is still outstanding.
+The sync has been tested with synthetic archives and a local server only. The archive reader was checked against the live archive on 2026-12-27, but `sync` itself could not reach the site from the cloud environment.
 
 ## Proposed (not implemented)
 

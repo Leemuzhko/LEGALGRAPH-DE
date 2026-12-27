@@ -8,7 +8,7 @@ LEGALGRAPH-DE is intended to make official German legal information easier to na
 
 ## Status
 
-Early development. A local tool can snapshot the UStG archive from Gesetze im Internet and read single sections from it; see [tools](tools/README.md). There is no validated legal corpus, verified version history, search service, or filing integration yet. Do not rely on this repository for an individual legal or tax decision.
+Early development. An agent can look up current federal provisions and federal court decisions in official sources and save provisions and draft translations here; see [tools](tools/README.md). There is no validated legal corpus, verified version history, search service, or filing integration yet. Do not rely on this repository for an individual legal or tax decision.
 
 ## Approach
 

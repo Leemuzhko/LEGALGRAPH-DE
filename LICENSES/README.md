@@ -16,6 +16,7 @@ The grant covers only rights that the contributors hold. It does not cover third
 | Material | Initial policy |
 |---|---|
 | German official laws, ordinances and official decisions | [§ 5(1) UrhG](https://www.gesetze-im-internet.de/urhg/__5.html): no copyright on listed official works. Preserve source, original and version. Check context and database/source rights. |
+| Provisions stored under `law/` | Official texts, § 5(1) UrhG; not covered by the project licenses. NeuRIS states that its data is meant as open data but that no licence is set yet (checked 2026-12-27). The GII notices page names no reuse licence. Only single consulted provisions are stored, not whole acts or databases. |
 | Other official works | [§ 5(2) UrhG](https://www.gesetze-im-internet.de/urhg/__5.html) may impose source attribution and alteration constraints; review exact document. |
 | Private standards, publisher texts and commentary | Not assumed free; link/quote appropriately, no bulk copying or unauthorized translation. |
 | Third-party translations | [Gesetze im Internet translations notice](https://www.gesetze-im-internet.de/Teilliste_translations.html) limits reuse outside copyright exceptions; link rather than import without permission. |
