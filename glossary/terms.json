@@ -1,0 +1,251 @@
+{
+  "schema_version": "0.1-draft",
+  "notice": "Explanations, not legal definitions. The German term and the cited provision decide.",
+  "terms": [
+    {
+      "de": "Umsatzsteuer",
+      "forms": [
+        "Umsatzsteuer"
+      ],
+      "explain_ru": "НДС",
+      "explain_en": "VAT",
+      "source": "UStG § 1",
+      "note": "«НДС» и VAT – устоявшиеся соответствия.",
+      "status": "draft"
+    },
+    {
+      "de": "Kleinunternehmer",
+      "forms": [
+        "Kleinunternehmer"
+      ],
+      "explain_ru": "предприниматель с небольшим оборотом, чьи обороты освобождены от НДС по § 19 UStG",
+      "explain_en": "a business with low turnover whose supplies are VAT-exempt under § 19 UStG",
+      "source": "UStG § 19 Abs. 1",
+      "note": "Статус только для НДС. Не то же самое, что ИП, самозанятый или Kleingewerbe.",
+      "status": "draft"
+    },
+    {
+      "de": "Unternehmer",
+      "forms": [
+        "Unternehmer"
+      ],
+      "explain_ru": "тот, кто самостоятельно ведёт коммерческую или профессиональную деятельность; человек или организация",
+      "explain_en": "anyone who independently carries on a commercial or professional activity; a person or an entity",
+      "source": "UStG § 2 Abs. 1",
+      "note": "Шире, чем Gewerbetreibender: сюда входят и Freiberufler.",
+      "status": "draft"
+    },
+    {
+      "de": "Gesamtumsatz",
+      "forms": [
+        "Gesamtumsatz"
+      ],
+      "explain_ru": "оборот, который считается для порогов Kleinunternehmer: полученные деньги минус обороты, названные в законе",
+      "explain_en": "the turnover used for the thresholds: payments received minus the items the law lists",
+      "source": "UStG § 19 Abs. 2",
+      "note": "Не равен всей выручке и не равен прибыли.",
+      "status": "draft"
+    },
+    {
+      "de": "steuerbar",
+      "forms": [
+        "steuerbar"
+      ],
+      "explain_ru": "подпадает под действие НДС; налог ещё может не взиматься из-за освобождения",
+      "explain_en": "within the scope of VAT; it may still be exempt",
+      "source": "UStG § 1 Abs. 1, § 4",
+      "note": "Не переводить как «облагаемый» или «taxable» без пояснения. Сначала steuerbar, затем steuerfrei или steuerpflichtig.",
+      "status": "draft"
+    },
+    {
+      "de": "steuerfrei",
+      "forms": [
+        "steuerfrei"
+      ],
+      "explain_ru": "подпадает под НДС, но освобождён от него",
+      "explain_en": "within the scope of VAT but exempt",
+      "source": "UStG § 4, § 19 Abs. 1",
+      "note": "Не то же самое, что nicht steuerbar (вне НДС) или ставка 0 %.",
+      "status": "draft"
+    },
+    {
+      "de": "steuerpflichtig",
+      "forms": [
+        "steuerpflichtig"
+      ],
+      "explain_ru": "подпадает под НДС и не освобождён: налог начисляется",
+      "explain_en": "within the scope of VAT and not exempt",
+      "source": "UStG § 1 Abs. 1, § 4",
+      "note": "Как существительное (Steuerpflichtiger) – лицо с налоговыми обязанностями, другой смысл.",
+      "status": "draft"
+    },
+    {
+      "de": "vereinnahmtes Entgelt",
+      "forms": [
+        "vereinnahmt"
+      ],
+      "explain_ru": "деньги, которые уже получены",
+      "explain_en": "payment actually received",
+      "source": "UStG § 19 Abs. 2, § 20",
+      "note": "Противоположность: vereinbartes Entgelt.",
+      "status": "draft"
+    },
+    {
+      "de": "vereinbartes Entgelt",
+      "forms": [
+        "vereinbarten Entgelt",
+        "vereinbartes Entgelt"
+      ],
+      "explain_ru": "цена, о которой договорились, даже если деньги ещё не пришли",
+      "explain_en": "the agreed price, whether or not it has been paid",
+      "source": "UStG § 16 Abs. 1",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Voranmeldung",
+      "forms": [
+        "Voranmeldung"
+      ],
+      "explain_ru": "предварительный расчёт НДС, который подают в Finanzamt в течение года",
+      "explain_en": "the VAT return filed during the year",
+      "source": "UStG § 18 Abs. 1",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Voranmeldungszeitraum",
+      "forms": [
+        "Voranmeldungszeitraum"
+      ],
+      "explain_ru": "период, за который подаётся Voranmeldung",
+      "explain_en": "the period a Voranmeldung covers",
+      "source": "UStG § 18 Abs. 2",
+      "note": "Не то же самое, что Besteuerungszeitraum.",
+      "status": "draft"
+    },
+    {
+      "de": "Vorauszahlung",
+      "forms": [
+        "Vorauszahlung"
+      ],
+      "explain_ru": "НДС, который платят за Voranmeldungszeitraum в течение года",
+      "explain_en": "the VAT due for a Voranmeldungszeitraum",
+      "source": "UStG § 18 Abs. 1",
+      "note": "Не путать с Anzahlung: это аванс от клиента.",
+      "status": "draft"
+    },
+    {
+      "de": "Besteuerungszeitraum",
+      "forms": [
+        "Besteuerungszeitraum"
+      ],
+      "explain_ru": "период, за который рассчитывается налог; у НДС обычно календарный год",
+      "explain_en": "the period for which tax is assessed; for VAT normally the calendar year",
+      "source": "UStG § 16 Abs. 1",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Vorsteuer",
+      "forms": [
+        "Vorsteuer"
+      ],
+      "explain_ru": "НДС, который предпринимателю выставили другие и который он при выполнении условий вычитает",
+      "explain_en": "VAT charged to a business that it can deduct if the conditions are met",
+      "source": "UStG § 15",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "ansässig",
+      "forms": [
+        "ansässig"
+      ],
+      "explain_ru": "находится в этой стране или на этой территории в том смысле, который задаёт норма",
+      "explain_en": "established in a territory in the sense the provision sets",
+      "source": "UStG § 19 Abs. 1",
+      "note": "Не переводить как «резидент»: налоговое резидентство – другое понятие. Критерии брать из нормы.",
+      "status": "draft"
+    },
+    {
+      "de": "Verwaltungsakt",
+      "forms": [
+        "Verwaltungsakt"
+      ],
+      "explain_ru": "решение ведомства по конкретному делу, которое имеет прямые правовые последствия",
+      "explain_en": "a decision by an authority in an individual case with direct legal effect",
+      "source": "AO § 118",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Steuerbescheid",
+      "forms": [
+        "Steuerbescheid"
+      ],
+      "explain_ru": "решение, которым Finanzamt устанавливает налог",
+      "explain_en": "the decision by which the tax office assesses tax",
+      "source": "AO § 155 Abs. 1",
+      "note": "Не каждое письмо Finanzamt – Bescheid. Проверять само письмо.",
+      "status": "draft"
+    },
+    {
+      "de": "Bekanntgabe",
+      "forms": [
+        "Bekanntgabe",
+        "bekannt gegeben",
+        "bekannt zu geben"
+      ],
+      "explain_ru": "момент, когда решение по закону считается сообщённым адресату; от него зависит срок",
+      "explain_en": "the point at which a decision legally counts as notified",
+      "source": "AO § 122",
+      "note": "Не равно дате письма и не всегда равно дню получения.",
+      "status": "draft"
+    },
+    {
+      "de": "Einspruch",
+      "forms": [
+        "Einspruch"
+      ],
+      "explain_ru": "возражение против решения Finanzamt, подаётся в само ведомство",
+      "explain_en": "an objection to a tax decision, filed with the authority itself",
+      "source": "AO § 347, § 355, § 357",
+      "note": "Не путать с Widerspruch и Klage. Подача сама по себе не отменяет обязанность платить (AO § 361 Abs. 1).",
+      "status": "draft"
+    },
+    {
+      "de": "Aussetzung der Vollziehung",
+      "forms": [
+        "Aussetzung der Vollziehung"
+      ],
+      "explain_ru": "приостановка исполнения решения, например уплаты налога, пока спор не решён",
+      "explain_en": "suspension of enforcement of a contested decision",
+      "source": "AO § 361 Abs. 2",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Wiedereinsetzung in den vorigen Stand",
+      "forms": [
+        "Wiedereinsetzung"
+      ],
+      "explain_ru": "восстановление срока, пропущенного не по своей вине",
+      "explain_en": "reinstatement after missing a statutory deadline without fault",
+      "source": "AO § 110",
+      "note": null,
+      "status": "draft"
+    },
+    {
+      "de": "Verspätungszuschlag",
+      "forms": [
+        "Verspätungszuschlag"
+      ],
+      "explain_ru": "надбавка за поздно поданную декларацию",
+      "explain_en": "surcharge for filing a return late",
+      "source": "AO § 152",
+      "note": "Не путать с Säumniszuschlag: он за позднюю уплату.",
+      "status": "draft"
+    }
+  ]
+}
