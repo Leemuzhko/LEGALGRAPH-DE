@@ -1,6 +1,40 @@
-# Proposed tooling (not implemented)
+# Tooling
 
-Start with a local, deterministic CLI and share a typed read-only core for a Model Context Protocol adapter. The following command names are *proposed*, not runnable in this initial repository.
+## Legal lookup (experimental)
+
+Run from the repository root with Python 3.11+. No packages are needed.
+
+| Command | Result |
+|---|---|
+| `python3 -m tools.law get UStG 19 --date 2026-05-01` | German text, source, version and warnings. Saves the provision under `law/` |
+| `python3 -m tools.law cases "Kleinunternehmer" --court BFH` | Search in federal court decisions |
+| `python3 -m tools.law case STRE201310305 --full` | One decision; not saved in Git |
+| `python3 -m tools.law translation UStG 19 ru --save FILE` | Reads or saves a translation bound to the German text |
+| `python3 -m tools.law import-gii EStG ARCHIVE 4` | Saves a section from a GII archive you downloaded |
+
+`get` asks [NeuRIS](https://docs.rechtsinformationen.bund.de/) first, then Gesetze im Internet. NeuRIS is a trial service. On 2026-12-27 it held UStG, UStDV and EStDV, but not EStG, AO, GewStG or HGB, and no BMF letters. Both sources offer only the current text, so an earlier date gives a warning instead of a historical version. On that day the text of all 88 UStG sections was the same in both sources, apart from whitespace.
+
+The commands exit with 3 when no source could be reached and no stored copy exists.
+
+## UStG archive snapshots (experimental)
+
+Run from the repository root with Python 3.11+. No packages are needed.
+
+| Command | Result |
+|---|---|
+| `python3 -m tools.gii_sync sync` | Makes one conditional request for the GII UStG archive, stores accepted bytes unchanged in `.cache/raw/de.gii/<sha256>` and appends the attempt to `.data/manifests/de.gii/ustg_1980.jsonl` |
+| `python3 -m tools.gii_sync read 19` | Offline version and anchor records for one section of the last accepted snapshot, with the time and outcome of the last check |
+| `python3 -m tools.gii_ustg ARCHIVE 19 --sha256 DIGEST --observed-at TIME` | The same section from an archive you pin yourself |
+
+`sync` exits with 0 for `new`, `changed` and `unchanged`. It exits with 3 for `unavailable`, `rate-limited`, `missing` and `rejected` (an unexpected response or archive). It does not retry or follow redirects. `changed` means different archive bytes, not a change in the law. Every version record has status `unknown`, because a snapshot does not establish validity.
+
+`tools/version_lookup.py` selects a dated anchor from coverage that was reviewed beforehand. It is not connected to the snapshots yet.
+
+The sync has been tested with synthetic archives and a local server only. The archive reader was checked against the live archive on 2026-12-27, but `sync` itself could not reach the site from the cloud environment.
+
+## Proposed (not implemented)
+
+Start with a local, deterministic CLI and share a typed read-only core for a Model Context Protocol adapter. The following command names are *proposed*, not runnable.
 
 | Operation | Inputs / result |
 |---|---|
@@ -10,7 +44,7 @@ Start with a local, deterministic CLI and share a typed read-only core for a Mod
 | check-version | Source/version ID, requested period; observed status, latest provenance and unresolved applicability |
 | get-translation | Anchor/version/hash/language; matching unofficial translation or not-found/stale |
 | get-procedure | Procedure ID, relevant period; generic workflow and source dependencies, not personalized advice |
-| sync | Selected source IDs; bounded manual catalog/download update, new revision/change report |
+| sync (beyond UStG) | Selected source IDs; bounded manual catalog/download update, new revision/change report |
 | verify | Known local bundle; hashes, citations/anchors, graph integrity and translation freshness; no promise of legal correctness |
 
 Implement normalized records and deterministic resolver before embeddings or multi-agent orchestration. Use local files, SQLite/FTS, explicit connection/timeout limits and caching. Return concise JSON or Markdown with original text and provenance, and explicit error states (unavailable, stale, coverage unknown, ambiguous, missing historical version). Exclude write/feedback features from the initial research MCP surface. Do not create a service, require a specific LLM or store prompts by default.

@@ -12,4 +12,4 @@ The project may create its own Russian and English translations of permission-cl
 6. On original or glossary change, mark affected entries stale. Do not treat a stale translation as current. Keep past revisions for audit, subject to lawful retention.
 7. Do not include private cases or protected publisher translations. Mark all exported materials as unofficial and display the source link and version.
 
-First deliverable: a small set of independently created, appropriately marked segments from a public legal text, with reviewers and tests. No translated statutory text exists in this scaffold.
+First deliverable: a small set of independently created, appropriately marked segments from a public legal text, with reviewers and tests. `tools.law translation` stores drafts as `translations/<language>/<act>/<section>.json`, bound to the digest of the German text, and reports them as stale when that text changes. All current entries are unreviewed machine translations.
