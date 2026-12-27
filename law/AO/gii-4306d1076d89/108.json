@@ -1,0 +1,16 @@
+{
+  "law": "AO",
+  "section": "108",
+  "source_id": "de.gii",
+  "version": "gii-4306d1076d89",
+  "version_date": null,
+  "external_id": "BJNR006130976BJNE020203123",
+  "source_url": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+  "source_sha256": "b4006a8264c49c81ae242a693d8cbc0b326066620bd24e3ca3c5f083ca6eb26d",
+  "heading": "Fristen und Termine",
+  "text_de": "(1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.\n(2) Der Lauf einer Frist, die von einer Behörde gesetzt wird, beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt, außer wenn der betroffenen Person etwas anderes mitgeteilt wird.\n(3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.\n(4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.\n(5) Der von einer Behörde gesetzte Termin ist auch dann einzuhalten, wenn er auf einen Sonntag, gesetzlichen Feiertag oder Sonnabend fällt.\n(6) Ist eine Frist nach Stunden bestimmt, so werden Sonntage, gesetzliche Feiertage oder Sonnabende mitgerechnet.",
+  "footnotes": "",
+  "unhandled_tags": [],
+  "text_sha256": "ca8055ff6fa5d427c1fc72ba10ae7594a3314713a44bfd9d3c1abb0980cf7553",
+  "retrieved_at": "2026-12-27T16:58:23.825235Z"
+}

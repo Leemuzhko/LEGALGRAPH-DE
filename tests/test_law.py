@@ -1,14 +1,16 @@
 """Synthetic sources only; no network access."""
 
+from contextlib import redirect_stdout
 from datetime import date
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 import zipfile
 
-from tools.law import NEURIS, Unavailable, case, cases, compare, from_gii, get, translation
+from tools.law import NEURIS, Unavailable, case, cases, compare, from_gii, get, main, translation
 
 DAY = date(2025, 6, 1)
 WORK = "eli/bund/bgbl-1/2000/s1"
@@ -176,6 +178,18 @@ class LawTest(unittest.TestCase):
         self.assertEqual(len({t["de"] for t in terms}), len(terms))
         for term in terms:
             self.assertTrue(term["forms"] and term["source"] and term["explain_ru"])
+
+    def test_import_keeps_the_age_of_the_archive(self):
+        archive = self.root / "a.zip"
+        archive.write_bytes(gii_archive())
+        os.utime(archive, (1735732800, 1735732800))
+        out = io.StringIO()
+        with redirect_stdout(out):
+            main(["--root", str(self.root), "import-gii", "EStG", str(archive), "4"])
+        record, = json.loads(out.getvalue())["provisions"]
+        self.assertEqual(record["retrieved_at"], "2025-01-01T12:00:00Z")
+        # Without a connection the imported copy answers.
+        self.assertEqual(self.get(offline, law="EStG", section="4")["provision"], record)
 
     def test_cases(self):
         hit = {"documentNumber": "A1", "courtName": "BFH", "documentType": "Urteil",
