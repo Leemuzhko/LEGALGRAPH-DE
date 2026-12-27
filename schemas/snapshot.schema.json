@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot observation (draft)",
+  "description": "One attempt to retrieve a source. Several observations can share one snapshot_id. A failed attempt has no snapshot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "source_id",
+    "work_id",
+    "retrieved_url",
+    "observed_at",
+    "retrieval_status",
+    "http_status",
+    "media_type",
+    "etag",
+    "last_modified",
+    "retry_after",
+    "hash_algorithm",
+    "digest",
+    "raw_ref",
+    "xml_sha256",
+    "builddate",
+    "detail"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1-draft"
+    },
+    "snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "observed_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "retrieval_status": {
+      "enum": [
+        "new",
+        "changed",
+        "unchanged",
+        "unavailable",
+        "rate-limited",
+        "missing",
+        "rejected"
+      ]
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "media_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "etag": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_modified": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retry_after": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hash_algorithm": {
+      "const": "sha256"
+    },
+    "digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "raw_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "xml_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "builddate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "detail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "retrieval_status": {
+        "enum": [
+          "new",
+          "changed",
+          "unchanged"
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "snapshot_id": {
+        "type": "string"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "raw_ref": {
+        "type": "string"
+      },
+      "xml_sha256": {
+        "type": "string"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "snapshot_id": {
+        "type": "null"
+      },
+      "digest": {
+        "type": "null"
+      },
+      "raw_ref": {
+        "type": "null"
+      },
+      "xml_sha256": {
+        "type": "null"
+      }
+    }
+  }
+}

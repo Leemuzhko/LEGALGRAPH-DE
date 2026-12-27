@@ -1,6 +1,6 @@
 # Draft data contracts (0.1)
 
-These are design contracts for a future machine-readable schema, not implemented types. Freeze and validate the first JSON Schema only after actual representative official XML/PDF inputs have been mapped. Store dates ISO 8601; explicit null/unknown rather than guessed values; distinguish a stable identity from its version.
+The first draft JSON Schemas cover [snapshot observations](snapshot.schema.json), [versions](version.schema.json) and [anchors](anchor.schema.json), as produced by `tools.gii_sync`. They are not frozen and may change incompatibly. The other records below are design contracts only. Freeze and validate the first JSON Schema only after actual representative official XML/PDF inputs have been mapped. Store dates ISO 8601; explicit null/unknown rather than guessed values; distinguish a stable identity from its version.
 
 ## Source and snapshot
 

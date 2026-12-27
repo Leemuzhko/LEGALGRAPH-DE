@@ -1,6 +1,16 @@
-# Proposed tests and evidence standard
+# Tests and evidence standard
 
-There are no executed tests in this scaffold. Before trusting any output, create deterministic non-personal fixtures (real official source excerpts only where rights allow; otherwise synthetic), fixed dates, expected values and documented provenance. Check both false positives and refusal paths.
+Run the unit tests from the repository root:
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+They use synthetic fixtures and make no external requests. The schema tests need the `jsonschema` package and are skipped without it. They check formats and retrieval handling, not legal accuracy.
+
+## Proposed acceptance tests
+
+Before trusting any output, create deterministic non-personal fixtures (real official source excerpts only where rights allow; otherwise synthetic), fixed dates, expected values and documented provenance. Check both false positives and refusal paths.
 
 | Test | Expected outcome |
 |---|---|

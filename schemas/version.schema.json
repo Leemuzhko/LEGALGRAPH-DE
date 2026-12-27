@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Version (draft)",
+  "description": "A version of a work. Unknown dates are null. Any status other than unknown, and any date, needs evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version_id",
+    "work_id",
+    "snapshot_id",
+    "published_on",
+    "valid_from",
+    "valid_to",
+    "applicable_from",
+    "applicable_to",
+    "status",
+    "version_evidence_refs",
+    "uncertainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1-draft"
+    },
+    "version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "published_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "applicable_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "applicable_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "status": {
+      "enum": [
+        "current",
+        "historical",
+        "future",
+        "unknown"
+      ]
+    },
+    "version_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "uncertainty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "version_evidence_refs": {
+        "maxItems": 0
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "status": {
+        "const": "unknown"
+      },
+      "published_on": {
+        "type": "null"
+      },
+      "valid_from": {
+        "type": "null"
+      },
+      "valid_to": {
+        "type": "null"
+      },
+      "applicable_from": {
+        "type": "null"
+      },
+      "applicable_to": {
+        "type": "null"
+      }
+    }
+  }
+}

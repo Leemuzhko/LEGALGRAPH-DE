@@ -8,7 +8,7 @@ LEGALGRAPH-DE is intended to make official German legal information easier to na
 
 ## Status
 
-Initial design and repository scaffold. No validated legal corpus, operational importer, search service, or filing integration is included yet. Do not rely on this repository for an individual legal or tax decision.
+Early development. A local tool can snapshot the UStG archive from Gesetze im Internet and read single sections from it; see [tools](tools/README.md). There is no validated legal corpus, verified version history, search service, or filing integration yet. Do not rely on this repository for an individual legal or tax decision.
 
 ## Approach
 
@@ -26,15 +26,15 @@ Initial design and repository scaffold. No validated legal corpus, operational i
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Data flow, versions, graph and design decisions |
 | [docs/DATA_POLICY.md](docs/DATA_POLICY.md) | Provenance, safety, privacy and publication boundary |
 | [sources/](sources/README.md) | Curated source registry and retrieval policies |
-| [schemas/](schemas/README.md) | Draft normalized record and evidence contracts |
+| [schemas/](schemas/README.md) | Draft record contracts and JSON Schemas |
 | [law/](law/README.md) | Curated metadata and research index, no bulk mirrors |
 | [graph/](graph/README.md) | Traceable typed relations between records |
 | [glossary/](glossary/README.md) | Trilingual terminology and citation notation |
 | [translations/](translations/README.md) | Version-aligned, unofficial translation workflow |
 | [workflows/](workflows/README.md) | Reusable informational procedure descriptions |
 | [skills/](skills/README.md) | Draft reusable agent research skills |
-| [tools/](tools/README.md) | Proposed CLI/MCP and local synchronization |
-| [tests/](tests/README.md) | Proposed acceptance tests and synthetic research cases |
+| [tools/](tools/README.md) | Local UStG snapshot tools and proposed CLI/MCP |
+| [tests/](tests/README.md) | Unit tests, proposed acceptance tests and synthetic research cases |
 | [LICENSES/](LICENSES/README.md) | Source-specific rights and licensing decisions |
 
 ## Initial scope
