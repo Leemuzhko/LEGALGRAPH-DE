@@ -10,11 +10,18 @@ Run from the repository root with Python 3.11+. No packages are needed.
 | `python3 -m tools.law cases "Kleinunternehmer" --court BFH` | Search in federal court decisions |
 | `python3 -m tools.law case STRE201310305 --full` | One decision; not saved in Git |
 | `python3 -m tools.law translation UStG 19 ru --save FILE` | Reads or saves a translation bound to the German text |
+| `python3 -m tools.law refresh` | Checks all stored provisions again and reports new versions and notices |
+| `python3 -m tools.graph related UStG 19` | Provisions cited there, stored provisions that cite it, linked decisions |
+| `python3 -m tools.graph search "Kleinunternehmer"` | Searches stored texts and translations, also by part of a word |
+| `python3 -m tools.graph link-case STRE201310305 UStG 19` | Links a decision you read to a stored provision |
+| `python3 -m tools.graph rebuild --check` | Checks that the graph and `law/INDEX.md` match the stored provisions |
 | `python3 -m tools.law import-gii EStG ARCHIVE 4` | Saves a section from a GII archive you downloaded |
 
 `get` asks [NeuRIS](https://docs.rechtsinformationen.bund.de/) first, then Gesetze im Internet. NeuRIS is a trial service. On 2026-12-27 it held UStG, UStDV and EStDV, but not EStG, AO, GewStG or HGB, and no BMF letters. Both sources offer only the current text, so an earlier date gives a warning instead of a historical version. On that day the text of all 88 UStG sections was the same in both sources, apart from whitespace.
 
 The commands exit with 3 when no source could be reached and no stored copy exists.
+
+Two GitHub workflows use these tools. `check.yml` runs the tests and the graph check on every push. `refresh.yml` runs `refresh` every Monday or on demand and proposes changes on the branch `auto/refresh-laws`. It opens a pull request if the repository allows Actions to do so, otherwise an issue. On 2026-12-27 GitHub's servers reached NeuRIS but not Gesetze im Internet, so provisions from there (EStG, AO, GewStG, HGB) are reported as not checked. The agent has to check them when it uses them. GitHub disables the schedule after 60 days without repository activity.
 
 ## UStG archive snapshots (experimental)
 

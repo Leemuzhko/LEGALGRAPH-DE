@@ -30,4 +30,4 @@ Run structural/version/citation tests separately from model output evaluation. U
 
 Start with 30–50 representative cases after basic tools work; never fabricate the expected legal answer. Derive and review gold answers with competent domain reviewers. For methodology examples, see [MaLAB](https://wbsg-uni-mannheim.github.io/MaLAB/) and [BenGER](https://aclanthology.org/2026.findings-emnlp.1266/); they are German-law reasoning benchmarks, not tests of tax filing, and may have separate dataset licenses. Do not blindly import exam solutions or personal data.
 
-Keep test execution deterministic with pinned fixture revision, tool/model version, date, locale and configuration. Store evidence and reports locally unless sanitized and explicitly selected for publication. No CI or live API calls configured yet.
+Keep test execution deterministic with pinned fixture revision, tool/model version, date, locale and configuration. Store evidence and reports locally unless sanitized and explicitly selected for publication. CI runs the unit tests on every push; only the separate refresh workflow calls live sources.

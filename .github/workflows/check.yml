@@ -1,0 +1,22 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install jsonschema==4.25.1
+      - run: python -B -m unittest discover -s tests -v
+      - name: Graph and overview match the stored provisions
+        run: python -B -m tools.graph rebuild --check
+      - name: No local caches or databases in Git
+        run: |
+          ! git ls-files | grep -E '(^|/)(\.cache|\.data|private)/|\.sqlite3?$|\.db$|(^|/)\.env'
