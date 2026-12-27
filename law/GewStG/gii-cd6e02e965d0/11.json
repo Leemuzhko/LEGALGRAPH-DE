@@ -1,0 +1,16 @@
+{
+  "law": "GewStG",
+  "section": "11",
+  "source_id": "de.gii",
+  "version": "gii-cd6e02e965d0",
+  "version_date": null,
+  "external_id": "BJNR009790936BJNE002523140",
+  "source_url": "https://www.gesetze-im-internet.de/gewstg/__11.html",
+  "source_sha256": "2182257a790fb6812e33d1cd4f6ff6b8e5768828d23511a7eea9ebd7ebddbe9f",
+  "heading": "Steuermesszahl und Steuermessbetrag",
+  "text_de": "(1) [Satz 1] Bei der Berechnung der Gewerbesteuer ist von einem Steuermessbetrag auszugehen. [Satz 2] Dieser ist durch Anwendung eines Prozentsatzes (Steuermesszahl) auf den Gewerbeertrag zu ermitteln. [Satz 3] Der Gewerbeertrag ist auf volle 100 Euro nach unten abzurunden und\n1. bei natürlichen Personen sowie bei Personengesellschaften um einen Freibetrag in Höhe von 24 500 Euro,\n2. bei Unternehmen im Sinne des § 2 Abs. 3 und des § 3 Nr. 5, 6, 8, 9, 15, 17, 21, 26, 27, 28 und 29 sowie bei Unternehmen von juristischen Personen des öffentlichen Rechts um einen Freibetrag in Höhe von 5 000 Euro,\nhöchstens jedoch in Höhe des abgerundeten Gewerbeertrags, zu kürzen.\n(2) Die Steuermesszahl für den Gewerbeertrag beträgt 3,5 Prozent.\n(3) [Satz 1] Die Steuermesszahl ermäßigt sich auf 56 Prozent bei Hausgewerbetreibenden und ihnen nach § 1 Abs. 2 Buchstabe b und d des Heimarbeitsgesetzes in der im Bundesgesetzblatt Teil III, Gliederungsnummer 804-1, veröffentlichten bereinigten Fassung, zuletzt geändert durch Artikel 4 des Gesetzes vom 13. Juli 1988 (BGBl. I S. 1034), gleichgestellten Personen. [Satz 2] Das Gleiche gilt für die nach § 1 Abs. 2 Buchstabe c des Heimarbeitsgesetzes gleichgestellten Personen, deren Entgelte (§ 10 Abs. 1 des Umsatzsteuergesetzes) aus der Tätigkeit unmittelbar für den Absatzmarkt im Erhebungszeitraum 25 000 Euro nicht übersteigen.",
+  "footnotes": "(+++ § 11 Abs. 2: Zur erstmaligen Anwendung für den Erhebungszeitraum 2008 vgl. § 36 Abs. 9a +++)",
+  "unhandled_tags": [],
+  "text_sha256": "ba27ffe449fb96c4c056d72a2ea23f4f17504557e3a5cc97a039b051d5b2ca4b",
+  "retrieved_at": "2026-12-27T16:58:28.109236Z"
+}
