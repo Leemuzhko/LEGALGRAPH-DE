@@ -21,7 +21,7 @@ Run from the repository root with Python 3.11+. No packages are needed.
 
 The commands exit with 3 when no source could be reached and no stored copy exists.
 
-Two GitHub workflows use these tools. `check.yml` runs the tests and the graph check on every push. `refresh.yml` runs `refresh` every Monday or on demand and proposes changes on the branch `auto/refresh-laws`. It opens a pull request if the repository allows Actions to do so, otherwise an issue. GitHub disables the schedule after 60 days without repository activity.
+Two GitHub workflows use these tools. `check.yml` runs the tests and the graph check on every push. `refresh.yml` runs `refresh` every Monday or on demand and proposes changes on the branch `auto/refresh-laws`. It opens a pull request if the repository allows Actions to do so, otherwise an issue. On 2026-12-27 GitHub's servers reached NeuRIS but not Gesetze im Internet, so provisions from there (EStG, AO, GewStG, HGB) are reported as not checked. The agent has to check them when it uses them. GitHub disables the schedule after 60 days without repository activity.
 
 ## UStG archive snapshots (experimental)
 

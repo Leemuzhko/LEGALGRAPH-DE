@@ -118,9 +118,9 @@ class GraphTest(unittest.TestCase):
         old = status.read_text("utf-8").replace("checked_on\": \"2", "checked_on\": \"1")
         status.write_text(old, "utf-8")
         self.assertEqual(refresh(self.root, Source()),
-                         {"checked": 1, "changed": [], "failed": []})
+                         {"checked": 1, "changed": [], "unavailable": [], "failed": []})
         self.assertEqual(status.read_text("utf-8"), old)
-        self.assertEqual(len(refresh(self.root, offline)["failed"]), 1)
+        self.assertEqual(len(refresh(self.root, offline)["unavailable"]), 1)
         self.assertEqual(status.read_text("utf-8"), old)
         notice = Source(notices=[PENDING.format("1.1.2030")])
         self.assertIn("notices", refresh(self.root, notice)["changed"][0])

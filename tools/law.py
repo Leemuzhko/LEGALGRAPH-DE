@@ -349,7 +349,7 @@ def refresh(root, fetcher=fetch):
             pages[url] = fetcher(url, conditions, limit=limit)
         return pages[url]
 
-    changed, failed, checked = [], [], 0
+    changed, unavailable, failed, checked = [], [], [], 0
     for (law, section), old in sorted(graph.newest(graph.provisions(root)).items()):
         path = _folder(root, law) / "status.json"
         before = path.read_text("utf-8")
@@ -359,7 +359,7 @@ def refresh(root, fetcher=fetch):
             failed.append(f"{law} § {section}: {error}")
             continue
         if result["check"]["status"] != "checked":
-            failed.append(f"{law} § {section}: " + "; ".join(result["check"]["problems"]))
+            unavailable.append(f"{law} § {section}: " + "; ".join(result["check"]["problems"]))
             continue
         checked += 1
         new, was = result["provision"], json.loads(before)
@@ -372,7 +372,8 @@ def refresh(root, fetcher=fetch):
         elif was["version"] == new["version"]:
             # Do not record a check that found nothing new.
             path.write_text(before, "utf-8")
-    return {"checked": checked, "changed": changed, "failed": failed}
+    return {"checked": checked, "changed": changed,
+            "unavailable": unavailable, "failed": failed}
 
 
 def cases(term, court=None, since=None, size=10, fetcher=fetch):

@@ -20,9 +20,6 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -B -m tools.law refresh
-      - name: Gesetze im Internet is reachable
-        continue-on-error: true
-        run: python -B -m tools.law --root "$RUNNER_TEMP/probe" get AO 355
   refresh:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -58,5 +55,14 @@ jobs:
             gh pr create --head "$BRANCH" --base main --title "Refresh stored provisions" --body-file "$RUNNER_TEMP/body.md" ||
             gh issue create --title "New versions of stored provisions on branch $BRANCH" --body-file "$RUNNER_TEMP/body.md"
           fi
-      - name: Fail if a source could not be checked
-        run: python -c 'import json,sys; sys.exit(bool(json.load(open(sys.argv[1]))["failed"]))' "$RUNNER_TEMP/report.json"
+      - name: Report provisions that were not checked
+        run: |
+          python - "$RUNNER_TEMP/report.json" <<'EOF'
+          import json, sys
+          report = json.load(open(sys.argv[1], encoding="utf-8"))
+          for line in report["unavailable"]:
+              print("::warning::Not checked: " + line)
+          for line in report["failed"]:
+              print("::error::" + line)
+          sys.exit(bool(report["failed"] or not report["checked"]))
+          EOF
