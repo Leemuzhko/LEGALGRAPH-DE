@@ -303,6 +303,38 @@ def stored(root, law, section):
             json.loads((folder / "status.json").read_text("utf-8")))
 
 
+def terms_in(root, text):
+    """Return the glossary entries whose German term occurs in the text."""
+    path = Path(root) / "glossary/terms.json"
+    if not path.exists():
+        return []
+    return [term for term in json.loads(path.read_text("utf-8"))["terms"]
+            if any(re.search(r"\b" + re.escape(form), text, re.IGNORECASE)
+                   for form in term["forms"])]
+
+
+def _figures(text):
+    text = re.sub(r"(?<=\d)[ \u00a0\u202f.](?=\d{3}\b)", "", text)
+    return sorted(re.findall(r"\d+[a-z]?(?![a-zа-я])", text))
+
+
+def compare(german, translated):
+    """Return losses that show without understanding the text."""
+    problems = []
+    marks = r"(?m)^(?:\(\d+[a-z]?\)|\d+[a-z]?\.|[a-z]{1,2}\))|\[Satz \d+\]"
+    if re.findall(marks, german) != re.findall(marks, translated):
+        problems.append("numbering or [Satz n] marks differ")
+    left, right = _figures(german), _figures(translated)
+    if left != right:
+        missing, added = list(left), []
+        for item in right:
+            missing.remove(item) if item in missing else added.append(item)
+        problems.append(f"figures or references differ: missing {missing}, added {added}")
+    if german.count("§") != translated.count("§"):
+        problems.append("number of § signs differs")
+    return problems
+
+
 def get(root, law, section, day=None, fetcher=fetch):
     _section(section)
     _folder(root, law)
@@ -337,7 +369,8 @@ def get(root, law, section, day=None, fetcher=fetch):
                  "checked_on": status["checked_on"], "problems": problems}
     return {"check": check, "requested_day": day.isoformat(),
             "warnings": warnings_for(record, notices, day),
-            "notices": notices, "provision": record}
+            "notices": notices, "provision": record,
+            "terms": terms_in(root, record["text_de"])}
 
 
 def refresh(root, fetcher=fetch):
@@ -428,6 +461,14 @@ def translation(root, law, section, language, save=None):
     if save is not None:
         if not save.strip():
             raise ValueError("empty translation")
+        problems = compare(record["text_de"], save)
+        lost = [term["de"] for term in terms_in(root, record["text_de"])
+                if term["de"] != "Umsatzsteuer" and not any(
+                    form.lower() in save.lower() for form in term["forms"])]
+        if lost:
+            problems.append("German term not given in the translation: " + ", ".join(lost))
+        if problems:
+            raise ValueError("translation not saved; " + "; ".join(problems))
         _dump(path, {
             "law": law, "section": section, "language": language,
             "source_version": record["version"], "source_url": record["source_url"],

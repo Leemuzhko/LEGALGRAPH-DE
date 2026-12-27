@@ -1,5 +1,10 @@
 # DE / RU / EN legal terminology
 
+- [terms.json](terms.json) explains German terms and says what not to confuse them with. `tools.law get` returns the entries that occur in a provision. The entries are drafts checked against the cited provisions, not reviewed by a lawyer or translator.
+- [READING.md](READING.md) lists words and structures that change the meaning of a provision. It is a working aid from general legal usage. Its reference to the BGB was not checked against the source.
+
+An explanation is not a new term. If no established equivalent exists, keep the German word and describe it.
+
 This is a methodological glossary, not a binding dictionary of legal meanings. Maintain German terms alongside translations and explain context; a term may have distinct statutory definitions by domain. A glossary entry points to the exact definition/source if one exists, relevant context, version, preferred translation, alternatives, caveats, status and reviewer. Do not equate different concepts just because the words sound similar.
 
 Starter citation notation (structural labels, not legal interpretations):

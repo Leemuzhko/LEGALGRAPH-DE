@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import zipfile
 
-from tools.law import NEURIS, Unavailable, case, cases, from_gii, get, translation
+from tools.law import NEURIS, Unavailable, case, cases, compare, from_gii, get, translation
 
 DAY = date(2025, 6, 1)
 WORK = "eli/bund/bgbl-1/2000/s1"
@@ -142,9 +142,40 @@ class LawTest(unittest.TestCase):
         self.get(Source())
         read = lambda **k: translation(self.root, "TestG", "19", "ru", **k)["status"]
         self.assertEqual(read(), "missing")
-        self.assertEqual(read(save="Перевод"), "matches the stored text")
+        self.assertEqual(read(
+            save="(1) [Satz 1] Вымышлено, если\n1. Пункт.\n[Satz 2] Затем."), "matches the stored text")
         self.get(Source(start="2025-03-01", text="Neu, wenn"))
         self.assertEqual(read(), "stale")
+
+    def test_lossy_translation_is_refused(self):
+        german = "(1) [Satz 1] Bis 25 000 Euro nach § 6a.\n1. Eins"
+        self.assertEqual(compare(german, "(1) [Satz 1] До 25.000 евро по § 6a.\n1. Один"), [])
+        for bad in ("(1) [Satz 1] До 20 000 евро по § 6a.\n1. Один",
+                    "(1) [Satz 1] До 25 000 евро по § 6.\n1. Один",
+                    "(1) До 25 000 евро по § 6a.\n1. Один",
+                    "(1) [Satz 1] До 25 000 евро по § 6a. Один"):
+            with self.subTest(bad=bad):
+                self.assertTrue(compare(german, bad))
+
+    def test_glossary_terms(self):
+        path = self.root / "glossary/terms.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"terms": [
+            {"de": "Testwort", "forms": ["Testwort"]},
+            {"de": "Anderes", "forms": ["Anderes"]}]}), "utf-8")
+        result = self.get(Source(text="Testworte, wenn"))
+        self.assertEqual([t["de"] for t in result["terms"]], ["Testwort"])
+        text = "(1) [Satz 1] {}, если\n1. Пункт.\n[Satz 2] Затем."
+        with self.assertRaisesRegex(ValueError, "Testwort"):
+            translation(self.root, "TestG", "19", "ru", text.format("Слово"))
+        translation(self.root, "TestG", "19", "ru", text.format("Testwort"))
+
+    def test_glossary_file(self):
+        path = Path(__file__).parent.parent / "glossary/terms.json"
+        terms = json.loads(path.read_text("utf-8"))["terms"]
+        self.assertEqual(len({t["de"] for t in terms}), len(terms))
+        for term in terms:
+            self.assertTrue(term["forms"] and term["source"] and term["explain_ru"])
 
     def test_cases(self):
         hit = {"documentNumber": "A1", "courtName": "BFH", "documentType": "Urteil",
